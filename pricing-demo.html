@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pricing Card Demo</title>
+  <script type="module" src="./pricing-card.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #f6f7fb;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 16px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Pricing Cards</h1>
+  <div class="grid">
+    <pricing-card
+      title="Basic Plan"
+      price="$9.99 / month"
+      features='["1 GB Storage", "Basic Support", "All Core Features"]'
+      cta-label="Start Trial">
+    </pricing-card>
+
+    <pricing-card
+      title="Pro Plan"
+      price="$19.99 / month"
+      features='["10 GB Storage", "Priority Support", "Advanced Analytics"]'
+      cta-label="Upgrade Now">
+    </pricing-card>
+  </div>
+
+  <script>
+    // Simple test: alert on any pricing-card start event
+    document.addEventListener('start-trial', (event) => {
+      const title = event?.detail?.title || 'Unknown';
+      alert('CTA clicked for: ' + title);
+    });
+  </script>
+</body>
+</html> 
